@@ -1,18 +1,18 @@
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: capstone_postgres
+    container_name: nodejs_capstone_project
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password123
-      POSTGRES_DB: postgress
+      POSTGRES_PASSWORD: geekboy321
+      POSTGRES_DB: nodejs_capstone_project
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d postgress"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nodejs_capstone_project"]
       interval: 5s
       timeout: 5s
       retries: 5
