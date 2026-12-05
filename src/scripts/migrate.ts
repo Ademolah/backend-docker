@@ -33,6 +33,8 @@ async function executeMigration(file: string): Promise<void>{
     const client = await pool.connect()
 
     try {
+
+        //start a transaction
         await client.query('BEGIN')
         await client.query(filePath)
         await client.query('INSERT INTO migrations (name) VALUES ($1)', [file])
@@ -65,7 +67,15 @@ async function migrate(): Promise<void>{
     logger.info(`Migrations completed. Total executed: ${pending.length}`)
 }
 
-migrate().catch((error) => {
-    logger.error('Migration failed:', error)
-    process.exit(1)
-}).finally(()=> pool.end())
+async function run() {
+  try {
+    await migrate();
+  } catch (error) {
+    logger.error({ err: error }, 'Migration failed'); // ✅ { err: error } MUST come first
+    process.exitCode = 1;
+  } finally {
+    await pool.end();
+  }
+}
+
+run();

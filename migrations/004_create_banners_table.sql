@@ -1,7 +1,6 @@
 
-CREATE TABLE banners(
-    id PRIMARY KEY DEFAULT gen_random_uuid(),
-
+CREATE TABLE IF NOT EXISTS banners (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     image_url TEXT NOT NULL,
     cloudinary_public_id TEXT NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT NOW(),
