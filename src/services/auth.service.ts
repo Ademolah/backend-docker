@@ -1,6 +1,7 @@
 import { AppError } from "../errors/AppError";
 import { findUserByEmail, createUser, findUserByEmailWithPassword} from '../repositories/user.repository'
 import bcrypt from 'bcryptjs'
+import { generateAccessToken } from "../lib/jwt";
 
 
 export async function registerUser(email: string, password: string): Promise<void> {
@@ -46,7 +47,11 @@ export async function loginUser(email: string, password: string): Promise<{acces
       }
 
       const accessToken = generateAccessToken({
-         
+         userId: user.id,
+         email: user.email,
+         role: user.role
       })
+
+      return {accessToken}
 
 }

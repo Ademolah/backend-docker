@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { registerUser } from "../services/auth.service";
+import { registerUser, loginUser } from "../services/auth.service";
+
 
 export const authRouter = Router()
 
@@ -28,9 +29,11 @@ authRouter.post('/login', async(req, res, next) => {
 
         const {email, password} = req.body
 
-        await loginUser(email, password);
+        const {accessToken} = await loginUser(email, password);
+         
         res.status(200).json({
             success: true,
+            accessToken,
             message: 'User logged in successfully'
         })
 

@@ -19,5 +19,6 @@ export const env = {
     nodeEnv: process.env.NODE_ENV ?? 'development',
     logLevel: process.env.LOG_LEVEL ?? 'info',
     databaseUrl: checkRequiredEnvVar('DATABASE_URL'),
-    jwtSecret : checkRequiredEnvVar('JWT_SECRET')
+    jwtSecret : checkRequiredEnvVar('JWT_SECRET'),
+    expires_in: checkRequiredEnvVar('ACCESS_EXPIRES')
 } as const
